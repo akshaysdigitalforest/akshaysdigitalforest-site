@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant sales and stock dashboard | Akshay’s Digital Forest</title>
+  <meta name="description" content="An interactive restaurant sales and stock dashboard built on sample data, showing the analytics logic Akshay’s Digital Forest builds for clients.">
+  <meta name="theme-color" content="#0E2A23">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap">
+  <style>
+    :root { --blue:#0B6FB8; --teal:#16857F; --green:#1F7A4D; --root:#0E2A23; --mint:#EEF5F1; --soft:#F6FAF8; --line:#e2e8f0; --text:#334155; --muted:#64748b; --up:#1F7A4D; --down:#C0392B; color-scheme: light; }
+    * { box-sizing: border-box; min-width: 0; }
+    body { margin: 0; font: 15px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--text); background: var(--soft); overflow-x: clip; }
+    h1, h2, h3 { color: var(--root); margin: 0 0 .4em; line-height: 1.15; font-weight: 800; }
+    a { color: var(--blue); }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 18px; }
+    header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+    .bar { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 800; color: var(--green); white-space: nowrap; }
+    .brand b { color: var(--blue); } .brand svg { width: 30px; height: 30px; }
+    .back { font-weight: 600; text-decoration: none; font-size: .92rem; }
+    .intro { padding: 28px 0 8px; }
+    .intro h1 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
+    .intro p { max-width: 760px; margin: 0; }
+    .sample { display: inline-block; margin-top: 8px; font-size: .8rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 18px 0 14px; }
+    .ctl { display: flex; flex-direction: column; gap: 4px; }
+    .ctl label { font-size: .75rem; font-weight: 600; color: var(--muted); }
+    select, input[type=date] { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: var(--root); min-height: 42px; }
+    .seg { display: inline-flex; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; }
+    .seg button { font: inherit; font-size: .9rem; border: 0; background: #fff; padding: 9px 14px; cursor: pointer; color: var(--text); min-height: 42px; }
+    .seg button.on { background: var(--green); color: #fff; font-weight: 600; }
+    select:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid #19B5C9; outline-offset: 2px; }
+    .period { font-size: .82rem; color: var(--muted); margin: 0 0 14px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tabs button { font: inherit; font-weight: 600; font-size: .92rem; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--text); min-height: 42px; }
+    .tabs button.on { background: var(--root); color: #fff; border-color: var(--root); }
+    .panel { display: none; } .panel.on { display: block; }
+    .grid { display: grid; gap: 12px; }
+    .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .kpi .v { font-size: 1.5rem; font-weight: 800; color: var(--root); font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .kpi .l { font-size: .8rem; color: var(--muted); }
+    .kpi .d { font-size: .82rem; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--muted); }
+    .two { grid-template-columns: 1.6fr 1fr; margin-top: 12px; }
+    .card h3 { font-size: 1rem; }
+    .logic { font-size: .85rem; }
+    .logic dt { font-weight: 600; color: var(--root); margin-top: 8px; }
+    .logic dd { margin: 2px 0 0; color: var(--muted); }
+    svg.chart { width: 100%; height: 240px; display: block; }
+    .legend { display: flex; gap: 14px; font-size: .8rem; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
+    .legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+    .heat { display: grid; grid-template-columns: 46px repeat(17, minmax(0, 1fr)); gap: 3px; font-size: .7rem; }
+    .heat div { text-align: center; padding: 6px 0; border-radius: 4px; color: var(--muted); }
+    .heat .c { color: transparent; }
+    .heat .c:hover, .heat .c:focus { outline: 2px solid var(--root); }
+    .tip { font-size: .85rem; margin-top: 10px; min-height: 1.4em; }
+    table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+    th, td { text-align: right; padding: 8px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    th:first-child, td:first-child { text-align: left; }
+    th { font-size: .75rem; color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; }
+    th.s::after { content: " \2193"; }
+    .scroll { overflow-x: auto; }
+    .pill { display: inline-block; font-size: .72rem; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
+    .pill.r { background: #FDECEA; color: var(--down); } .pill.g { background: #E8F5EE; color: var(--up); } .pill.a { background: #FFF4E0; color: #9A5B00; }
+    .mbar { height: 6px; border-radius: 99px; background: linear-gradient(90deg, var(--green), var(--blue)); }
+    .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin-bottom: 12px; }
+    .flow .card { flex: 1 1 120px; padding: 10px 12px; }
+    .flow .v { font-size: 1.15rem; }
+    footer { padding: 30px 0; font-size: .82rem; color: var(--muted); }
+    @media (max-width: 960px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .heat { grid-template-columns: 34px repeat(17, minmax(0, 1fr)); font-size: .58rem; } .kpi .v { font-size: 1.25rem; } .bar .back span { display: none; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="Akshay’s Digital Forest home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><g stroke-width="4" stroke-linecap="round"><path d="M14 57V42" stroke="#1F7A4D"/><path d="M32 57V30" stroke="#16857F"/><path d="M50 57V18" stroke="#0B6FB8"/><path d="M6 57h52" stroke="#0E2A23"/></g><circle cx="14" cy="37" r="8" fill="#1F7A4D"/><circle cx="32" cy="23" r="9.5" fill="#16857F"/><circle cx="50" cy="11" r="9" fill="#0B6FB8"/></svg>
+      <span><b>Akshay’s</b> Digital Forest</span>
+    </a>
+    <a class="back" href="index.html#work">&larr; <span>Back to the site</span></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Restaurant sales and stock dashboard</h1>
+    <p>This is the logic of a sales and inventory report I built for a restaurant group, rebuilt in English on made-up numbers. Change the location, period or comparison and every figure recalculates. Each tab explains how its numbers are worked out.</p>
+    <span class="sample">Sample data for a fictional three-branch café, generated in your browser. No real business data is used.</span>
+  </section>
+
+  <div class="controls" role="group" aria-label="Filters">
+    <div class="ctl"><label for="f-loc">Location</label>
+      <select id="f-loc"><option value="all">All locations</option></select></div>
+    <div class="ctl"><label>Period type</label>
+      <div class="seg" id="f-ptype"><button type="button" data-v="rolling" class="on">Rolling</button><button type="button" data-v="calendar">Calendar</button></div></div>
+    <div class="ctl" id="w-roll"><label for="f-roll">Rolling window</label>
+      <select id="f-roll">
+        <option value="d1">Last day</option>
+        <option value="d7" selected>Last 7 days</option>
+        <option value="mtd">Current month</option>
+        <option value="d31">Last 31 days</option>
+        <option value="ytd">Current year</option>
+        <option value="m12">Last 12 months</option>
+      </select></div>
+    <div class="ctl" id="w-from" hidden><label for="f-from">From</label><input type="date" id="f-from"></div>
+    <div class="ctl" id="w-to" hidden><label for="f-to">To</label><input type="date" id="f-to"></div>
+    <div class="ctl"><label for="f-cmp">Compare with</label>
+      <select id="f-cmp"><option value="prev">Previous period</option><option value="yoy">Same period last year</option></select></div>
+  </div>
+  <p class="period" id="period"></p>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-t="ov" class="on">Overview</button>
+    <button type="button" role="tab" data-t="pk">Peak hours</button>
+    <button type="button" role="tab" data-t="mn">Menu</button>
+    <button type="button" role="tab" data-t="st">Stock</button>
+    <button type="button" role="tab" data-t="sp">Suppliers</button>
+  </div>
+
+  <!-- Overview -->
+  <section class="panel on" id="p-ov">
+    <div class="grid kpis" id="kpis"></div>
+    <div class="grid two">
+      <div class="card">
+        <h3>Daily revenue</h3>
+        <div class="legend"><span><i style="background:var(--blue)"></i>This period</span><span><i style="background:#94a3b8"></i>Comparison period</span></div>
+        <svg class="chart" id="trend" role="img" aria-label="Daily revenue, this period against the comparison period"></svg>
+      </div>
+      <div class="card logic"><h3>How it’s calculated</h3><dl>
+        <dt>Revenue</dt><dd>Sum of order lines after discount.</dd>
+        <dt>Units sold</dt><dd>Dishes sold, leaving out items sold by weight, so a kilo of sweets doesn’t count as one unit.</dd>
+        <dt>Average check</dt><dd>Revenue ÷ transactions.</dd>
+        <dt>Items per check</dt><dd>Units sold ÷ transactions.</dd>
+        <dt>Comparison window</dt><dd>“Previous period” is the same number of days just before; “last year” shifts both dates back 12 months.</dd>
+        <dt>Rolling windows</dt><dd>End on the latest day with sales, not on today, so a late data load never shows an empty day.</dd>
+      </dl></div>
+    </div>
+  </section>
+
+  <!-- Peak hours -->
+  <section class="panel" id="p-pk">
+    <div class="grid two">
+      <div class="card"><h3>Revenue by weekday and hour</h3><div class="heat" id="heat"></div><p class="tip" id="heat-tip">Hover or tap a square to see its revenue.</p></div>
+      <div class="card logic"><h3>How it’s calculated</h3><dl>
+        <dt>Grid</dt><dd>Each check is placed by the hour it was opened and the day of the week, then revenue is summed.</dd>
+        <dt>Colour</dt><dd>Darker means a bigger share of the busiest hour in the selection.</dd>
+        <dt>Use it for</dt><dd>Staff rotas, prep times and when to run offers.</dd>
+      </dl><div id="peaks"></div></div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="panel" id="p-mn">
+    <div class="grid two">
+      <div class="card">
+        <div class="controls" style="margin:0 0 10px;padding:10px;border:0;background:var(--soft)">
+          <div class="ctl"><label for="f-cat">Category</label><select id="f-cat"><option value="all">All categories</option></select></div>
+          <div class="ctl"><label for="f-combo">Sold as</label><select id="f-combo"><option value="all">Combo and single</option><option value="combo">In a combo</option><option value="single">On its own</option></select></div>
+        </div>
+        <div class="scroll"><table id="menu"></table></div>
+      </div>
+      <div class="card logic"><h3>How it’s calculated</h3><dl>
+        <dt>Rank</dt><dd>Dishes ranked by revenue inside the current filters, with ties sharing a rank.</dd>
+        <dt>Profit</dt><dd>Revenue − cost of goods, from each dish’s recipe cost.</dd>
+        <dt>Margin</dt><dd>Profit ÷ revenue.</dd>
+        <dt>Combo share</dt><dd>A check counts as a combo when the till marks a combo item, so you can see what combos pull along.</dd>
+        <dt>Click a column</dt><dd>to sort by it.</dd>
+      </dl></div>
+    </div>
+  </section>
+
+  <!-- Stock -->
+  <section class="panel" id="p-st">
+    <div class="flow" id="flow"></div>
+    <div class="grid two">
+      <div class="card"><h3>Stock by ingredient</h3><div class="scroll"><table id="stock"></table></div></div>
+      <div class="card logic"><h3>How it’s calculated</h3><dl>
+        <dt>Stock movement</dt><dd>Opening + received − used in dishes − written off ± count adjustment = closing.</dd>
+        <dt>Used in dishes</dt><dd>Each dish sold uses its recipe quantities, so stock moves with sales.</dd>
+        <dt>Stock efficiency</dt><dd>Used ÷ (opening + received): how much of what was available actually went into food.</dd>
+        <dt>Days of cover</dt><dd>Closing stock ÷ average daily use in the period.</dd>
+        <dt>Status</dt><dd>Reorder when cover drops below the supplier’s lead time plus a one-day buffer.</dd>
+        <dt>Excluded items</dt><dd>Packaging and cleaning supplies are kept out of food stock through a maintained exclusion list.</dd>
+      </dl></div>
+    </div>
+  </section>
+
+  <!-- Suppliers -->
+  <section class="panel" id="p-sp">
+    <div class="grid two">
+      <div class="card"><h3>Price paid against the price list</h3><div class="scroll"><table id="supp"></table></div></div>
+      <div class="card logic"><h3>How it’s calculated</h3><dl>
+        <dt>Price deviation</dt><dd>(Price paid per unit − agreed list price) ÷ list price, for every delivery note.</dd>
+        <dt>Flagged deliveries</dt><dd>Deliveries more than 5% above the list price.</dd>
+        <dt>Overpaid</dt><dd>Extra spend from paying above list, in rupees.</dd>
+        <dt>Use it for</dt><dd>Supplier conversations, with the delivery notes to back them up.</dd>
+      </dl></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">© <span id="yr">2026</span> Akshay’s Digital Forest · Sample data only · <a href="index.html#contact">Want this for your business?</a></footer>
+
+<script>
+{
+  // ---------- Sample data (deterministic) ----------
+  let seed = 20261229;
+  const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const pick = (arr, w) => { let s = w.reduce((a, b) => a + b, 0), r = rnd() * s; for (let i = 0; i < arr.length; i++) { r -= w[i]; if (r <= 0) return arr[i]; } return arr[arr.length - 1]; };
+
+  const LOCS = ['Downtown', 'Riverside', 'Airport'];
+  const LOCW = [1, 0.75, 1.15];
+  const ING = [
+    { n: 'Rice batter', u: 'kg', sup: 'Grain Co', price: 60, lead: 1 },
+    { n: 'Potatoes', u: 'kg', sup: 'Green Farms', price: 30, lead: 1 },
+    { n: 'Paneer', u: 'kg', sup: 'Dairy Fresh', price: 380, lead: 2 },
+    { n: 'Basmati rice', u: 'kg', sup: 'Grain Co', price: 110, lead: 3 },
+    { n: 'Vegetables', u: 'kg', sup: 'Green Farms', price: 55, lead: 1 },
+    { n: 'Milk', u: 'L', sup: 'Dairy Fresh', price: 58, lead: 1 },
+    { n: 'Coffee beans', u: 'kg', sup: 'Bean Traders', price: 900, lead: 4 },
+    { n: 'Flour', u: 'kg', sup: 'Grain Co', price: 45, lead: 3 },
+    { n: 'Sugar', u: 'kg', sup: 'Grain Co', price: 48, lead: 3 }
+  ];
+  const D = (n, c, p, cost, rec, w, unit) => ({ n, c, p, cost, rec, w, unit: unit || 'pc' });
+  const DISH = [
+    D('Masala Dosa', 'Breakfast', 120, 42, { 0: .15, 1: .08 }, 9),
+    D('Idli Sambar', 'Breakfast', 90, 28, { 0: .12, 4: .05 }, 7),
+    D('Poha', 'Breakfast', 80, 22, { 1: .05, 4: .04 }, 5),
+    D('Paneer Thali', 'Mains', 260, 105, { 2: .1, 3: .12, 4: .1 }, 8),
+    D('Veg Biryani', 'Mains', 220, 78, { 3: .15, 4: .12 }, 9),
+    D('Chole Bhature', 'Mains', 180, 60, { 7: .12, 4: .08 }, 6),
+    D('Filter Coffee', 'Drinks', 60, 16, { 5: .12, 6: .012, 8: .01 }, 14),
+    D('Masala Chai', 'Drinks', 40, 10, { 5: .1, 8: .012 }, 12),
+    D('Fresh Lime Soda', 'Drinks', 70, 18, { 8: .02 }, 6),
+    D('Gulab Jamun', 'Desserts', 90, 30, { 5: .05, 7: .03, 8: .04 }, 5),
+    D('Kaju Katli (per kg)', 'Desserts', 1200, 620, { 8: .3 }, 1.2, 'kg'),
+    D('Breakfast Combo', 'Combos', 160, 56, { 0: .15, 1: .08, 5: .12, 6: .012 }, 6)
+  ];
+  const COMBO = DISH.length - 1;
+  const HOURS = []; for (let h = 7; h <= 23; h++) HOURS.push(h);
+  const hourW = (h, wkend) => {
+    const b = h < 11 ? 1.6 : h < 12 ? .8 : h < 15 ? 2.2 : h < 18 ? .7 : h < 22 ? 2 : .5;
+    return wkend && h >= 12 && h < 15 ? b * 1.5 : b;
+  };
+  const dishW = h => DISH.map((d, i) => {
+    const breakfast = h < 11, lunch = h >= 12 && h < 15, dinner = h >= 18;
+    let w = d.w;
+    if (d.c === 'Breakfast' || i === COMBO) w *= breakfast ? 3 : 0.2;
+    if (d.c === 'Mains') w *= breakfast ? 0.1 : (lunch || dinner) ? 2 : 1;
+    if (d.c === 'Desserts') w *= dinner ? 1.6 : 1;
+    return w;
+  });
+
+  const END = new Date(Date.UTC(2026, 11, 28));
+  const NDAYS = 760;
+  const DAY = 864e5;
+  const dateOf = i => new Date(END.getTime() - (NDAYS - 1 - i) * DAY);
+  const iso = d => d.toISOString().slice(0, 10);
+  const idxOf = s => Math.round((Date.parse(s) - END.getTime()) / DAY) + NDAYS - 1;
+
+  // sales[loc][day] = { checks, byHour[17], byDish[n] {q, rev, cost, qc} }
+  const sales = LOCS.map(() => []);
+  for (let l = 0; l < LOCS.length; l++) for (let i = 0; i < NDAYS; i++) {
+    const d = dateOf(i), dow = d.getUTCDay(), wk = dow === 0 || dow === 6;
+    const trend = 1 + 0.18 * (i / NDAYS) + 0.08 * Math.sin(i / 58);
+    const day = { checks: 0, rev: 0, byHour: new Array(HOURS.length).fill(0), byDish: DISH.map(() => ({ q: 0, rev: 0, cost: 0, qc: 0 })) };
+    HOURS.forEach((h, hi) => {
+      const n = Math.round(hourW(h, wk) * 4.2 * LOCW[l] * trend * (0.75 + rnd() * 0.5));
+      const w = dishW(h);
+      for (let c = 0; c < n; c++) {
+        day.checks++;
+        const lines = 1 + (rnd() < .45) + (rnd() < .2);
+        let inCombo = false; const picked = [];
+        for (let k = 0; k < lines; k++) { const di = pick([...DISH.keys()], w); picked.push(di); if (di === COMBO) inCombo = true; }
+        picked.forEach(di => {
+          const ds = DISH[di], q = ds.unit === 'kg' ? +(0.25 + rnd() * 0.5).toFixed(2) : 1 + (rnd() < .15);
+          const disc = rnd() < .1 ? .9 : 1, r = ds.p * q * disc;
+          const o = day.byDish[di]; o.q += q; o.rev += r; o.cost += ds.cost * q; if (inCombo) o.qc += q;
+          day.byHour[hi] += r; day.rev += r;
+        });
+      }
+    });
+    sales[l].push(day);
+  }
+
+  // Stock simulation per location: daily opening, received, used, written off, adjusted, closing
+  const stock = LOCS.map(() => ING.map(() => []));
+  const receipts = []; // {l, i, g, qty, price}
+  for (let l = 0; l < LOCS.length; l++) {
+    const avgUse = ING.map(() => 0);
+    sales[l].slice(0, 60).forEach(day => DISH.forEach((ds, di) => Object.entries(ds.rec).forEach(([g, a]) => { avgUse[g] += day.byDish[di].q * a / 60; })));
+    const onHand = avgUse.map(u => u * 6), pending = ING.map(() => []);
+    for (let i = 0; i < NDAYS; i++) {
+      ING.forEach((g, gi) => {
+        const open = onHand[gi];
+        let rec = 0; pending[gi] = pending[gi].filter(p => { if (p.at === i) { rec += p.q; return false; } return true; });
+        let used = 0; DISH.forEach((ds, di) => { if (ds.rec[gi]) used += sales[l][i].byDish[di].q * ds.rec[gi]; });
+        const waste = used * (0.01 + rnd() * 0.03) * (g.n === 'Vegetables' || g.n === 'Milk' ? 2 : 1);
+        const adj = dateOf(i).getUTCDate() === 1 ? used * (rnd() - 0.55) * 0.4 : 0;
+        let close = Math.max(0, open + rec - used - waste + adj);
+        onHand[gi] = close;
+        stock[l][gi].push({ open, rec, used, waste, adj, close });
+        const cover = close / Math.max(avgUse[gi], 1e-6);
+        if (cover < g.lead + 2 && !pending[gi].length) {
+          const q = avgUse[gi] * (g.lead + 6);
+          const dev = rnd() < .12 ? 0.06 + rnd() * 0.1 : (rnd() - 0.5) * 0.06;
+          pending[gi].push({ at: i + g.lead, q });
+          receipts.push({ l, i: i + g.lead, g: gi, q, price: g.price * (1 + dev) });
+        }
+        avgUse[gi] = avgUse[gi] * 0.97 + used * 0.03;
+      });
+    }
+  }
+
+  // ---------- Helpers ----------
+  const $ = id => document.getElementById(id);
+  const inr = v => (Math.round(v) < 0 ? '\u2212' : '') + '\u20b9' + Math.abs(Math.round(v)).toLocaleString('en-IN');
+  const num = (v, d = 0) => Number(v).toLocaleString('en-IN', { maximumFractionDigits: d, minimumFractionDigits: d });
+  const pct = (v, d = 1) => (v * 100).toFixed(d) + '%';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmtD = i => dateOf(i).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const locs = () => state.loc === 'all' ? LOCS.map((_, i) => i) : [+state.loc];
+
+  const state = { loc: 'all', ptype: 'rolling', roll: 'd7', from: null, to: null, cmp: 'prev', tab: 'ov', cat: 'all', combo: 'all', sort: 'rev' };
+  LOCS.forEach((n, i) => $('f-loc').insertAdjacentHTML('beforeend', `<option value="${i}">${esc(n)}</option>`));
+  [...new Set(DISH.map(d => d.c))].forEach(c => $('f-cat').insertAdjacentHTML('beforeend', `<option>${esc(c)}</option>`));
+  $('f-from').min = $('f-to').min = iso(dateOf(0)); $('f-from').max = $('f-to').max = iso(END);
+  $('f-from').value = iso(dateOf(NDAYS - 30)); $('f-to').value = iso(END);
+
+  function windowOf() {
+    const last = NDAYS - 1, d = dateOf(last);
+    let s, e = last;
+    if (state.ptype === 'calendar') {
+      s = Math.max(0, idxOf($('f-from').value || iso(dateOf(last - 29))));
+      e = Math.min(last, idxOf($('f-to').value || iso(END)));
+      if (s > e) [s, e] = [e, s];
+    } else {
+      const map = { d1: 0, d7: 6, d31: 30 };
+      if (state.roll in map) s = last - map[state.roll];
+      else if (state.roll === 'mtd') s = last - (d.getUTCDate() - 1);
+      else if (state.roll === 'ytd') s = idxOf(`${d.getUTCFullYear()}-01-01`);
+      else s = idxOf(iso(new Date(Date.UTC(d.getUTCFullYear() - 1, d.getUTCMonth(), d.getUTCDate())))) + 1;
+    }
+    const len = e - s;
+    let cs, ce;
+    if (state.cmp === 'prev') { ce = s - 1; cs = ce - len; }
+    else {
+      const sh = x => { const t = dateOf(x); return idxOf(iso(new Date(Date.UTC(t.getUTCFullYear() - 1, t.getUTCMonth(), t.getUTCDate())))); };
+      cs = sh(s); ce = sh(e);
+    }
+    return { s, e, cs: Math.max(0, cs), ce: Math.max(-1, ce) };
+  }
+
+  function totals(s, e) {
+    const t = { rev: 0, cost: 0, checks: 0, units: 0, days: [] };
+    for (let i = s; i <= e; i++) {
+      let dr = 0;
+      locs().forEach(l => { const day = sales[l][i]; if (!day) return; t.rev += day.rev; dr += day.rev; t.checks += day.checks; day.byDish.forEach((o, di) => { t.cost += o.cost; if (DISH[di].unit !== 'kg') t.units += o.q; }); });
+      t.days.push(dr);
+    }
+    t.profit = t.rev - t.cost; t.margin = t.rev ? t.profit / t.rev : 0;
+    t.avgCheck = t.checks ? t.rev / t.checks : 0; t.ipc = t.checks ? t.units / t.checks : 0; t.aup = t.units ? (t.rev) / t.units : 0;
+    return t;
+  }
+
+  // ---------- Overview ----------
+  function renderOverview(w) {
+    const c = totals(w.s, w.e), p = w.ce >= 0 ? totals(w.cs, w.ce) : null;
+    const K = [
+      ['Revenue', c.rev, p && p.rev, inr], ['Profit', c.profit, p && p.profit, inr],
+      ['Transactions', c.checks, p && p.checks, v => num(v)], ['Units sold', c.units, p && p.units, v => num(v)],
+      ['Margin', c.margin, p && p.margin, v => pct(v), true], ['Average check', c.avgCheck, p && p.avgCheck, inr],
+      ['Items per check', c.ipc, p && p.ipc, v => num(v, 2)], ['Average unit price', c.aup, p && p.aup, inr]
+    ];
+    $('kpis').innerHTML = K.map(([l, v, pv, f, pp]) => {
+      let d = '<span class="flat">No comparison data</span>';
+      if (pv) {
+        const diff = pp ? (v - pv) * 100 : (v - pv) / pv * 100, cls = diff > 0.05 ? 'up' : diff < -0.05 ? 'down' : 'flat';
+        d = `<span class="${cls}">${diff > 0 ? '\u25b2' : diff < 0 ? '\u25bc' : ''} ${Math.abs(diff).toFixed(1)}${pp ? ' pts' : '%'}</span> <span class="flat">vs ${f(pv)}</span>`;
+      }
+      return `<div class="card kpi"><div class="l">${esc(l)}</div><div class="v">${f(v)}</div><div class="d">${d}</div></div>`;
+    }).join('');
+    drawTrend(c.days, p ? p.days : []);
+  }
+
+  function drawTrend(a, b) {
+    const svg = $('trend'), W = svg.clientWidth || 600, H = 240, P = { l: 56, r: 10, t: 10, b: 26 };
+    const n = Math.max(a.length, 1), max = Math.max(1, ...a, ...b) * 1.08;
+    const x = i => P.l + (n === 1 ? (W - P.l - P.r) / 2 : i * (W - P.l - P.r) / (n - 1)), y = v => P.t + (H - P.t - P.b) * (1 - v / max);
+    const line = (arr, col, dash) => arr.length ? `<polyline fill="none" stroke="${col}" stroke-width="2.2" ${dash ? 'stroke-dasharray="5 4"' : ''} points="${arr.slice(0, n).map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' ')}"/>` + (n === 1 ? `<circle cx="${x(0)}" cy="${y(arr[0])}" r="4" fill="${col}"/>` : '') : '';
+    let g = '';
+    for (let k = 0; k <= 4; k++) { const v = max * k / 4, yy = y(v); g += `<line x1="${P.l}" x2="${W - P.r}" y1="${yy}" y2="${yy}" stroke="#e2e8f0"/><text x="${P.l - 6}" y="${yy + 4}" text-anchor="end" font-size="10" fill="#64748b">${v >= 1e5 ? (v / 1e5).toFixed(1) + 'L' : (v / 1e3).toFixed(0) + 'k'}</text>`; }
+    const w = windowOf(), lab = i => dateOf(w.s + i).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const ticks = n <= 1 ? [0] : [0, Math.floor((n - 1) / 2), n - 1];
+    ticks.forEach(i => { g += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === n - 1 && n > 1 ? 'end' : 'middle'}" font-size="10" fill="#64748b">${lab(i)}</text>`; });
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = g + line(b, '#94a3b8', true) + line(a, '#0B6FB8');
+  }
+
+  // ---------- Peak hours ----------
+  const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  function renderPeak(w) {
+    const grid = DOW.map(() => HOURS.map(() => 0));
+    for (let i = w.s; i <= w.e; i++) { const dw = (dateOf(i).getUTCDay() + 6) % 7; locs().forEach(l => sales[l][i].byHour.forEach((r, h) => { grid[dw][h] += r; })); }
+    const max = Math.max(1, ...grid.flat());
+    let h = '<div></div>' + HOURS.map(x => `<div>${x}</div>`).join('');
+    grid.forEach((row, d) => {
+      h += `<div>${DOW[d]}</div>` + row.map((v, hi) => {
+        const a = v / max, bg = `rgba(11,111,184,${(0.06 + a * 0.94).toFixed(3)})`;
+        return `<div class="c" tabindex="0" style="background:${bg}" data-t="${DOW[d]} ${HOURS[hi]}:00 to ${HOURS[hi] + 1}:00: ${inr(v)}">.</div>`;
+      }).join('');
+    });
+    $('heat').innerHTML = h;
+    const flat = []; grid.forEach((row, d) => row.forEach((v, hi) => flat.push({ d, hi, v })));
+    flat.sort((x, y) => y.v - x.v);
+    const tot = flat.reduce((s, c) => s + c.v, 0) || 1;
+    $('peaks').innerHTML = '<h3 style="margin-top:14px">Busiest hours</h3>' + flat.slice(0, 3).map((c, k) => `<p style="margin:4px 0">${k + 1}. ${DOW[c.d]}, ${HOURS[c.hi]}:00 \u2013 ${inr(c.v)} (${pct(c.v / tot)} of revenue)</p>`).join('');
+  }
+  $('heat').addEventListener('mouseover', e => { if (e.target.dataset.t) $('heat-tip').textContent = e.target.dataset.t; });
+  $('heat').addEventListener('focusin', e => { if (e.target.dataset.t) $('heat-tip').textContent = e.target.dataset.t; });
+
+  // ---------- Menu ----------
+  function renderMenu(w) {
+    const rows = DISH.map((ds, di) => ({ n: ds.n, c: ds.c, unit: ds.unit, q: 0, qc: 0, rev: 0, cost: 0 }));
+    for (let i = w.s; i <= w.e; i++) locs().forEach(l => sales[l][i].byDish.forEach((o, di) => { const r = rows[di]; r.q += o.q; r.qc += o.qc; r.rev += o.rev; r.cost += o.cost; }));
+    let list = rows.filter(r => state.cat === 'all' || r.c === state.cat).map(r => {
+      const share = r.q ? r.qc / r.q : 0, k = state.combo === 'combo' ? share : state.combo === 'single' ? 1 - share : 1;
+      return { ...r, q: r.q * k, rev: r.rev * k, cost: r.cost * k, share };
+    }).filter(r => r.rev > 0);
+    list.forEach(r => { r.profit = r.rev - r.cost; r.margin = r.rev ? r.profit / r.rev : 0; });
+    const byRev = [...list].sort((a, b) => b.rev - a.rev); let rk = 0, prev = null;
+    byRev.forEach(r => { if (prev === null || Math.round(r.rev) !== Math.round(prev)) rk++; r.rank = rk; prev = r.rev; });
+    const key = state.sort; list.sort((a, b) => key === 'n' || key === 'c' ? String(a[key]).localeCompare(b[key]) : b[key] - a[key]);
+    const max = Math.max(1, ...list.map(r => r.rev));
+    const H = [['n', 'Dish'], ['rank', 'Rank'], ['c', 'Category'], ['q', 'Sold'], ['rev', 'Revenue'], ['profit', 'Profit'], ['margin', 'Margin'], ['share', 'In combos']];
+    $('menu').innerHTML = '<thead><tr>' + H.map(([k, l]) => `<th data-k="${k}" class="${state.sort === k ? 's' : ''}">${l}</th>`).join('') + '</tr></thead><tbody>' +
+      list.map(r => `<tr><td>${esc(r.n)}<div class="mbar" style="width:${(r.rev / max * 100).toFixed(1)}%"></div></td><td>${r.rank}</td><td>${esc(r.c)}</td><td>${num(r.q, r.unit === 'kg' ? 1 : 0)}${r.unit === 'kg' ? ' kg' : ''}</td><td>${inr(r.rev)}</td><td>${inr(r.profit)}</td><td>${pct(r.margin)}</td><td>${pct(r.share, 0)}</td></tr>`).join('') + '</tbody>';
+  }
+  $('menu').addEventListener('click', e => { const k = e.target.closest('th')?.dataset.k; if (k) { state.sort = k === 'rank' ? 'rev' : k; render(); } });
+
+  // ---------- Stock ----------
+  function renderStock(w) {
+    const rows = ING.map((g, gi) => {
+      const r = { n: g.n, u: g.u, open: 0, rec: 0, used: 0, waste: 0, adj: 0, close: 0, lead: g.lead, price: g.price };
+      locs().forEach(l => {
+        const s = stock[l][gi];
+        r.open += s[w.s].open; r.close += s[w.e].close;
+        for (let i = w.s; i <= w.e; i++) { r.rec += s[i].rec; r.used += s[i].used; r.waste += s[i].waste; r.adj += s[i].adj; }
+      });
+      const days = w.e - w.s + 1; r.cover = r.used ? r.close / (r.used / days) : 99; r.eff = (r.open + r.rec) ? r.used / (r.open + r.rec) : 0;
+      r.status = r.cover < r.lead + 1 ? ['Reorder', 'r'] : r.cover < r.lead + 3 ? ['Watch', 'a'] : ['OK', 'g'];
+      return r;
+    });
+    const val = k => rows.reduce((s, r) => s + r[k] * r.price, 0);
+    const F = [['Opening', val('open')], ['+ Received', val('rec')], ['\u2212 Used in dishes', val('used')], ['\u2212 Written off', val('waste')], ['\u00b1 Count adjustment', val('adj')], ['= Closing', val('close')]];
+    const eff = val('used') / Math.max(1, val('open') + val('rec'));
+    $('flow').innerHTML = F.map(([l, v]) => `<div class="card kpi"><div class="l">${l}</div><div class="v">${inr(v)}</div></div>`).join('') + `<div class="card kpi"><div class="l">Stock efficiency</div><div class="v">${pct(eff)}</div></div>`;
+    $('stock').innerHTML = '<thead><tr><th>Ingredient</th><th>Opening</th><th>Received</th><th>Used</th><th>Written off</th><th>Adjusted</th><th>Closing</th><th>Days of cover</th><th>Status</th></tr></thead><tbody>' +
+      rows.map(r => `<tr><td>${esc(r.n)} <span class="flat">(${r.u})</span></td>${['open', 'rec', 'used', 'waste', 'adj', 'close'].map(k => `<td>${num(r[k], 1)}</td>`).join('')}<td>${r.cover >= 99 ? '\u2014' : num(r.cover, 1)}</td><td><span class="pill ${r.status[1]}">${r.status[0]}</span></td></tr>`).join('') + '</tbody>';
+  }
+
+  // ---------- Suppliers ----------
+  function renderSupp(w) {
+    const by = {};
+    receipts.filter(r => r.i >= w.s && r.i <= w.e && locs().includes(r.l)).forEach(r => {
+      const g = ING[r.g], k = g.sup + '|' + g.n;
+      const o = by[k] || (by[k] = { sup: g.sup, n: g.n, cnt: 0, qty: 0, paid: 0, list: 0, flag: 0 });
+      o.cnt++; o.qty += r.q; o.paid += r.q * r.price; o.list += r.q * g.price; if (r.price > g.price * 1.05) o.flag++;
+    });
+    const rows = Object.values(by).map(o => ({ ...o, dev: (o.paid - o.list) / o.list, over: Math.max(0, o.paid - o.list) })).sort((a, b) => b.dev - a.dev);
+    $('supp').innerHTML = rows.length ? '<thead><tr><th>Supplier</th><th>Product</th><th>Deliveries</th><th>Spend</th><th>Avg vs list</th><th>Flagged</th><th>Overpaid</th></tr></thead><tbody>' +
+      rows.map(r => `<tr><td>${esc(r.sup)}</td><td>${esc(r.n)}</td><td>${r.cnt}</td><td>${inr(r.paid)}</td><td class="${r.dev > 0.02 ? 'down' : r.dev < -0.005 ? 'up' : ''}">${r.dev > 0 ? '+' : ''}${pct(r.dev)}</td><td>${r.flag ? `<span class="pill r">${r.flag}</span>` : '0'}</td><td>${inr(r.over)}</td></tr>`).join('') + '</tbody>'
+      : '<tbody><tr><td>No deliveries in this period. Try a longer window.</td></tr></tbody>';
+  }
+
+  // ---------- Wiring ----------
+  function render() {
+    const w = windowOf();
+    $('period').textContent = `Showing ${fmtD(w.s)} to ${fmtD(w.e)} (${w.e - w.s + 1} day${w.e === w.s ? '' : 's'}), compared with ${w.ce >= 0 ? fmtD(w.cs) + ' to ' + fmtD(w.ce) : 'no earlier data'}.`;
+    ({ ov: renderOverview, pk: renderPeak, mn: renderMenu, st: renderStock, sp: renderSupp })[state.tab](w);
+  }
+  $('f-loc').addEventListener('change', e => { state.loc = e.target.value; render(); });
+  $('f-roll').addEventListener('change', e => { state.roll = e.target.value; render(); });
+  $('f-cmp').addEventListener('change', e => { state.cmp = e.target.value; render(); });
+  $('f-from').addEventListener('change', render); $('f-to').addEventListener('change', render);
+  $('f-cat').addEventListener('change', e => { state.cat = e.target.value; render(); });
+  $('f-combo').addEventListener('change', e => { state.combo = e.target.value; render(); });
+  $('f-ptype').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.ptype = b.dataset.v; [...$('f-ptype').children].forEach(x => x.classList.toggle('on', x === b));
+    $('w-roll').hidden = state.ptype !== 'rolling'; $('w-from').hidden = $('w-to').hidden = state.ptype !== 'calendar'; render();
+  });
+  document.querySelector('.tabs').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.tab = b.dataset.t;
+    document.querySelectorAll('.tabs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + state.tab));
+    render();
+  });
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (state.tab === 'ov') renderOverview(windowOf()); }); ro.observe($('trend')); }
+  $('yr').textContent = new Date().getFullYear();
+  render();
+}
+</script>
+</body>
+</html>

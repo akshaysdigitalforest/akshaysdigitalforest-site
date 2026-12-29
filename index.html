@@ -249,6 +249,12 @@
     @media (max-width: 560px) { .demo { grid-template-columns: 1fr; } .layer { min-height: 0; } }
     @media (prefers-reduced-motion: reduce) { .row, .bar s, .layer, .demo-steps span { transition: none; } }
 
+
+    .dash-cta { margin-top: 28px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--mint); border: 1px solid #d6e8de; border-radius: 18px; padding: 26px 28px; }
+    .dash-cta > div { flex: 1 1 420px; }
+    .dash-cta h3 { font-size: 1.3rem; }
+    .dash-cta p { margin: 0; }
+
     /* Responsive */
     @media (max-width: 960px) {
       .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
@@ -477,6 +483,15 @@
         <div class="layer" id="L3"><h3><i style="background:var(--blue)"></i>Gold</h3><p>The numbers the owner reads each morning.</p><div id="gold"><div class="empty">Waiting for silver</div></div></div>
       </div>
       <p class="demo-note">Sample data from a made-up café, for illustration.</p>
+
+      <div class="dash-cta">
+        <div>
+          <span class="case-tag">Try it live</span>
+          <h3>Restaurant sales and stock dashboard</h3>
+          <p>The logic of a sales and inventory report I built for a restaurant group, rebuilt in English on sample data: period comparisons, peak hours, menu ranking, stock movement and supplier price checks.</p>
+        </div>
+        <a class="btn btn-primary" href="analytics-demo.html">Open the dashboard</a>
+      </div>
     </div>
   </section>
 
