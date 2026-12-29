@@ -204,6 +204,51 @@
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     footer a { color: var(--muted); }
 
+
+    /* Pipeline demo */
+    .demo-intro { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+    .demo-intro .section-head { margin-bottom: 0; }
+    .demo-ctrl { display: flex; gap: 10px; flex-wrap: wrap; }
+    .demo-steps { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .demo-steps span { font-size: .85rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: #fff; transition: all .3s ease; }
+    .demo-steps span.on { color: #fff; border-color: transparent; }
+    .demo-steps span.on[data-s="0"] { background: #6B5B4B; }
+    .demo-steps span.on[data-s="1"] { background: #9A6B3F; }
+    .demo-steps span.on[data-s="2"] { background: var(--teal); }
+    .demo-steps span.on[data-s="3"] { background: var(--blue); }
+    .demo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .layer { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; min-height: 300px; transition: box-shadow .3s ease, border-color .3s ease; }
+    .layer.active { border-color: var(--teal); box-shadow: 0 12px 30px -16px rgba(14,42,35,.45); }
+    .layer h3 { font-size: 1rem; margin: 0 0 2px; display: flex; align-items: center; gap: 8px; }
+    .layer h3 i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; }
+    .layer > p { font-size: .82rem; color: var(--muted); margin: 0 0 12px; line-height: 1.4; }
+    .rows { display: flex; flex-direction: column; gap: 6px; }
+    .row { font-size: .78rem; line-height: 1.35; padding: 7px 9px; border-radius: 8px; background: var(--soft); border: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr auto; gap: 6px; align-items: center; opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; }
+    .row.in { opacity: 1; transform: none; }
+    .row b { color: var(--ink); font-weight: 600; }
+    .row .amt { font-variant-numeric: tabular-nums; color: var(--ink); }
+    .row .t { color: var(--muted); }
+    .row.bad { background: #FEF2F2; border-color: #FECACA; }
+    .row.dup { background: #FFF7ED; border-color: #FED7AA; text-decoration: line-through; }
+    .row.fixed { background: #ECFDF5; border-color: #A7F3D0; }
+    .tag { grid-column: 1 / -1; font-size: .72rem; font-weight: 600; }
+    .bad .tag { color: #B91C1C; } .dup .tag { color: #C2410C; } .fixed .tag { color: var(--green); }
+    .quar { margin-top: 12px; border-top: 1px dashed #FECACA; padding-top: 10px; }
+    .quar h4 { margin: 0 0 6px; font-size: .8rem; color: #B91C1C; }
+    .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .kpi { background: var(--mint); border-radius: 10px; padding: 10px; }
+    .kpi b { display: block; font-size: 1.25rem; color: var(--blue); font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .kpi span { font-size: .72rem; color: var(--muted); }
+    .bars { display: flex; flex-direction: column; gap: 8px; }
+    .bar { font-size: .78rem; }
+    .bar div { display: flex; justify-content: space-between; color: var(--ink); }
+    .bar s { display: block; height: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--green), var(--blue)); width: 0; transition: width .9s ease; text-decoration: none; margin-top: 3px; }
+    .demo-note { font-size: .82rem; color: var(--muted); margin-top: 14px; }
+    .empty { font-size: .8rem; color: var(--muted); padding: 18px 8px; text-align: center; border: 1px dashed var(--line); border-radius: 10px; }
+    @media (max-width: 960px) { .demo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .demo { grid-template-columns: 1fr; } .layer { min-height: 0; } }
+    @media (prefers-reduced-motion: reduce) { .row, .bar s, .layer, .demo-steps span { transition: none; } }
+
     /* Responsive */
     @media (max-width: 960px) {
       .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
@@ -250,6 +295,7 @@
     <nav class="nav-links" id="nav-links" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#work">Work</a>
+      <a href="#demo">Demo</a>
       <a href="#process">How I work</a>
       <a href="#about">About</a>
       <a class="btn btn-primary" href="#contact">Let's talk</a>
@@ -404,6 +450,36 @@
     </div>
   </section>
 
+
+  <!-- Interactive pipeline demo -->
+  <section id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <div class="demo-intro">
+        <div class="section-head">
+          <span class="eyebrow">See it work</span>
+          <h2 id="demo-title">Watch a day of sales go from messy to useful</h2>
+          <p class="lead">Press run to send one day of café orders through the same bronze, silver and gold layers I build for clients.</p>
+        </div>
+        <div class="demo-ctrl">
+          <button class="btn btn-primary" type="button" id="demo-run">Run the pipeline</button>
+          <button class="btn btn-ghost" type="button" id="demo-reset">Reset</button>
+        </div>
+      </div>
+
+      <div class="demo-steps" aria-hidden="true">
+        <span data-s="0">1. Source</span><span data-s="1">2. Bronze</span><span data-s="2">3. Silver</span><span data-s="3">4. Gold</span>
+      </div>
+
+      <div class="demo" aria-live="polite">
+        <div class="layer" id="L0"><h3><i style="background:#6B5B4B"></i>Source</h3><p>Orders as the point-of-sale system exports them: typos, duplicates, gaps.</p><div class="rows" id="src"></div></div>
+        <div class="layer" id="L1"><h3><i style="background:#9A6B3F"></i>Bronze</h3><p>An exact raw copy, saved first, so nothing is ever lost.</p><div class="rows" id="bronze"><div class="empty">Waiting for data</div></div></div>
+        <div class="layer" id="L2"><h3><i style="background:var(--teal)"></i>Silver</h3><p>Cleaned and checked. Bad rows are set aside, not silently dropped.</p><div class="rows" id="silver"><div class="empty">Waiting for bronze</div></div><div class="quar" id="quar" hidden><h4>Quarantine</h4><div class="rows" id="qrows"></div></div></div>
+        <div class="layer" id="L3"><h3><i style="background:var(--blue)"></i>Gold</h3><p>The numbers the owner reads each morning.</p><div id="gold"><div class="empty">Waiting for silver</div></div></div>
+      </div>
+      <p class="demo-note">Sample data from a made-up café, for illustration.</p>
+    </div>
+  </section>
+
   <!-- Process -->
   <section id="process">
     <div class="wrap">
@@ -527,6 +603,127 @@
   })();
 
   document.getElementById('year').textContent = new Date().getFullYear();
+
+
+  // Interactive bronze / silver / gold demo
+  (function () {
+    var RAW = [
+      { id: 'A101', t: '09:12', item: 'Masala Dosa', qty: 2, amt: '180' },
+      { id: 'A102', t: '09:40', item: 'Filter Coffee', qty: 3, amt: '120' },
+      { id: 'A103', t: '10:05', item: 'masala dosa ', qty: 1, amt: '90' },
+      { id: 'A104', t: '12:30', item: 'Paneer Thali', qty: 2, amt: '500' },
+      { id: 'A104', t: '12:30', item: 'Paneer Thali', qty: 2, amt: '500' },
+      { id: 'A105', t: '13:15', item: 'Veg Biryani', qty: 1, amt: '' },
+      { id: 'A106', t: '13:50', item: 'filter coffee', qty: 2, amt: '80' },
+      { id: 'A107', t: '19:20', item: 'Paneer Thali', qty: 1, amt: '250' },
+      { id: 'A108', t: '20:05', item: 'Veg Biryani', qty: 2, amt: '-320' },
+      { id: 'A109', t: '20:40', item: 'Masala Dosa', qty: 3, amt: '270' }
+    ];
+    var $ = function (id) { return document.getElementById(id); };
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var timers = [];
+    var later = function (fn, ms) { timers.push(setTimeout(fn, reduce ? 0 : ms)); };
+    var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var title = function (s) { return s.trim().toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }); };
+    var inr = function (n) { return '\u20b9' + Math.round(n).toLocaleString('en-IN'); };
+
+    function rowHtml(r, cls, tag) {
+      return '<div class="row ' + (cls || '') + '"><span class="t">' + esc(r.t) + '</span><b>' + esc(r.item) + ' \u00d7' + r.qty + '</b><span class="amt">' + (r.amt === '' ? '\u2014' : esc(r.amt)) + '</span>' + (tag ? '<span class="tag">' + esc(tag) + '</span>' : '') + '</div>';
+    }
+    function reveal(box, delay, step) {
+      Array.prototype.forEach.call(box.querySelectorAll('.row'), function (el, i) { later(function () { el.classList.add('in'); }, delay + i * step); });
+    }
+    function setStep(n) {
+      Array.prototype.forEach.call(document.querySelectorAll('.demo-steps span'), function (s) { s.classList.toggle('on', +s.dataset.s <= n); });
+      for (var i = 0; i < 4; i++) $('L' + i).classList.toggle('active', i === n);
+    }
+
+    function clean() {
+      var seen = {}, good = [], quar = [], shown = [];
+      RAW.forEach(function (r) {
+        if (seen[r.id]) { shown.push({ r: r, cls: 'dup', tag: 'Duplicate removed' }); return; }
+        seen[r.id] = true;
+        var a = Number(r.amt);
+        if (r.amt === '' ) { quar.push({ r: r, tag: 'Missing amount' }); return; }
+        if (!(a > 0)) { quar.push({ r: r, tag: 'Negative amount' }); return; }
+        var name = title(r.item), fixed = name !== r.item;
+        var row = { id: r.id, t: r.t, item: name, qty: r.qty, amt: String(a), n: a };
+        good.push(row);
+        shown.push({ r: row, cls: fixed ? 'fixed' : '', tag: fixed ? 'Name fixed' : '' });
+      });
+      return { good: good, quar: quar, shown: shown };
+    }
+
+    function reset() {
+      timers.forEach(clearTimeout); timers = [];
+      $('src').innerHTML = RAW.map(function (r) { return rowHtml(r); }).join('');
+      reveal($('src'), 0, 0);
+      $('bronze').innerHTML = '<div class="empty">Waiting for data</div>';
+      $('silver').innerHTML = '<div class="empty">Waiting for bronze</div>';
+      $('qrows').innerHTML = ''; $('quar').hidden = true;
+      $('gold').innerHTML = '<div class="empty">Waiting for silver</div>';
+      $('demo-run').disabled = false; $('demo-run').textContent = 'Run the pipeline';
+      setStep(0);
+      Array.prototype.forEach.call(document.querySelectorAll('.layer'), function (l) { l.classList.remove('active'); });
+    }
+
+    function run() {
+      reset();
+      var btn = $('demo-run'); btn.disabled = true; btn.textContent = 'Running\u2026';
+      setStep(0);
+      // Bronze: raw copy
+      later(function () {
+        setStep(1);
+        $('bronze').innerHTML = RAW.map(function (r) { return rowHtml(r); }).join('');
+        reveal($('bronze'), 50, 90);
+      }, 500);
+      // Silver: clean, dedupe, quarantine
+      var c = clean();
+      later(function () {
+        setStep(2);
+        $('silver').innerHTML = c.shown.map(function (s) { return rowHtml(s.r, s.cls, s.tag); }).join('');
+        reveal($('silver'), 50, 110);
+        $('qrows').innerHTML = c.quar.map(function (q) { return rowHtml(q.r, 'bad', q.tag); }).join('');
+        $('quar').hidden = false;
+        reveal($('qrows'), 50 + c.shown.length * 110, 150);
+      }, 1700);
+      // Gold: KPIs and chart
+      later(function () {
+        setStep(3);
+        var total = 0, byItem = {};
+        c.good.forEach(function (r) { total += r.n; byItem[r.item] = (byItem[r.item] || 0) + r.n; });
+        var items = Object.keys(byItem).sort(function (a, b) { return byItem[b] - byItem[a]; });
+        var max = byItem[items[0]];
+        $('gold').innerHTML =
+          '<div class="kpis">' +
+          '<div class="kpi"><b data-to="' + total + '" data-money="1">\u20b90</b><span>Sales today</span></div>' +
+          '<div class="kpi"><b data-to="' + c.good.length + '">0</b><span>Valid orders</span></div>' +
+          '<div class="kpi"><b data-to="' + Math.round(total / c.good.length) + '" data-money="1">\u20b90</b><span>Average order</span></div>' +
+          '<div class="kpi"><b data-to="' + c.quar.length + '">0</b><span>Rows to review</span></div>' +
+          '</div><div class="bars">' +
+          items.map(function (k) { return '<div class="bar"><div><span>' + esc(k) + '</span><span>' + inr(byItem[k]) + '</span></div><s data-w="' + (byItem[k] / max * 100).toFixed(1) + '"></s></div>'; }).join('') +
+          '</div>';
+        Array.prototype.forEach.call($('gold').querySelectorAll('[data-to]'), function (el) {
+          var to = +el.dataset.to, money = el.dataset.money, start = null, dur = reduce ? 1 : 900;
+          function tick(ts) {
+            if (start === null) start = ts;
+            var p = Math.min(1, (ts - start) / dur), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+            el.textContent = money ? inr(v) : String(v);
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+        later(function () {
+          Array.prototype.forEach.call($('gold').querySelectorAll('s[data-w]'), function (s) { s.style.width = s.dataset.w + '%'; });
+        }, 60);
+        btn.disabled = false; btn.textContent = 'Run again';
+      }, 1700 + (c.shown.length + c.quar.length) * 130 + 700);
+    }
+
+    $('demo-run').addEventListener('click', run);
+    $('demo-reset').addEventListener('click', reset);
+    reset();
+  })();
 
   // Contact form: sends to Web3Forms, which emails you the message
   (function () {
