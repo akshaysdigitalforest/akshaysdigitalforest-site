@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akshay’s Digital Forest | Data pipelines and dashboards for growing businesses</title>
+  <meta name="description" content="Senior data engineer with 10+ years of experience. I build automated data pipelines, dashboards and reporting on Google Cloud, Databricks and Python, so your numbers are ready every morning.">
+  <link rel="canonical" href="https://akshaysdigitalforest.in/">
+  <meta name="theme-color" content="#0E2A23">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://akshaysdigitalforest.in/">
+  <meta property="og:title" content="Akshay’s Digital Forest | Data pipelines and dashboards">
+  <meta property="og:description" content="Automated data pipelines, dashboards and reporting for growing businesses, built by a senior data engineer with 10+ years of experience.">
+  <meta property="og:image" content="https://akshaysdigitalforest.in/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Akshay's Digital Forest",
+    "url": "https://akshaysdigitalforest.in/",
+    "description": "Data engineering services: automated data pipelines, dashboards and reporting automation.",
+    "areaServed": "Worldwide",
+    "address": { "@type": "PostalAddress", "addressLocality": "Vadodara", "addressRegion": "Gujarat", "addressCountry": "IN" },
+    "founder": { "@type": "Person", "name": "Akshay Jingar", "jobTitle": "Senior Data Engineer", "sameAs": ["https://www.linkedin.com/in/akshay-jingar"] }
+  }
+  </script>
+
+  <style>
+    :root {
+      /* Brand palette: Akshay's Digital Forest */
+      --blue: #0B6FB8;   /* Canopy Blue */
+      --teal: #16857F;   /* Grove Teal */
+      --green: #1F7A4D;  /* Forest Green */
+      --root: #0E2A23;   /* Deep Root */
+      --cyan: #19B5C9;   /* Signal Cyan */
+      --forest: var(--green);
+      --forest-2: var(--blue);
+      --leaf: var(--cyan);
+      --mint: #EEF5F1;   /* Mist */
+      --ink: #0E2A23;
+      --text: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --bg: #ffffff;
+      --soft: #F6FAF8;
+      --radius: 14px;
+      --max: 1120px;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    h1, h2, h3 { color: var(--ink); line-height: 1.15; margin: 0 0 .5em; font-weight: 800; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.25rem); letter-spacing: -0.01em; }
+    h3 { font-size: 1.15rem; }
+    p { margin: 0 0 1em; }
+    a { color: var(--forest-2); }
+    img, svg { max-width: 100%; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    section { padding: 80px 0; }
+    .eyebrow { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--forest-2); margin-bottom: 12px; }
+    .lead { font-size: 1.15rem; color: var(--text); max-width: 680px; }
+    .section-head { max-width: 720px; margin-bottom: 40px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: saturate(180%) blur(10px);
+      -webkit-backdrop-filter: saturate(180%) blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; letter-spacing: -0.01em; }
+    .brand svg { width: 34px; height: 34px; flex: none; }
+    .brand .wm { font-size: 1.05rem; color: var(--green); white-space: nowrap; }
+    .brand .wm b { color: var(--blue); font-weight: 800; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; font-size: .95rem; }
+    .nav-links a:hover { color: var(--forest-2); }
+    .menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: inherit; color: var(--ink); cursor: pointer; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 999px; font-weight: 600; text-decoration: none;
+      border: 2px solid var(--forest); transition: transform .15s ease, background .15s ease;
+      font-size: 1rem; cursor: pointer; font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--forest); color: #fff; }
+    .btn-primary:hover { background: var(--forest-2); }
+    .btn-ghost { background: transparent; color: var(--forest); }
+    .nav-links .btn { padding: 9px 18px; color: #fff; }
+
+    /* Hero */
+    .hero { padding: 72px 0 64px; background: radial-gradient(900px 480px at 92% -10%, #dCEBF8 0%, rgba(220,235,248,0) 60%), radial-gradient(700px 400px at 70% 110%, #E3F2EA 0%, rgba(227,242,234,0) 60%), var(--bg); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+    .hero h1 span { color: var(--green); background: linear-gradient(90deg, var(--blue), var(--green)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .hero-note { margin-top: 18px; font-size: .9rem; color: var(--muted); }
+    .flow {
+      background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px;
+      box-shadow: 0 20px 50px -20px rgba(14,42,35,.28);
+    }
+    .flow-title { font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 14px; }
+    .flow-step { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); }
+    .flow-step + .flow-arrow + .flow-step { margin-top: 0; }
+    .flow-step b { color: var(--ink); display: block; font-size: .95rem; }
+    .flow-step span { font-size: .82rem; color: var(--muted); }
+    .flow-dot { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; font-size: .75rem; font-weight: 800; color: #fff; }
+    .d1 { background: #6B5B4B; } .d2 { background: var(--green); } .d3 { background: var(--teal); } .d4 { background: var(--blue); }
+    .flow-arrow { text-align: center; color: var(--leaf); font-size: 1.1rem; line-height: 1; padding: 4px 0; }
+
+    /* Stats */
+    .stats { padding: 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .stat { background: #fff; padding: 24px 20px; }
+    .stat b { display: block; font-size: 1.75rem; color: var(--blue); letter-spacing: -0.02em; line-height: 1.1; }
+    .stat span { font-size: .9rem; color: var(--muted); }
+
+    /* Services */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; background: #fff; }
+    .card .icon { width: 44px; height: 44px; border-radius: 12px; background: var(--mint); display: grid; place-items: center; margin-bottom: 14px; }
+    .card .icon svg { width: 24px; height: 24px; stroke: var(--forest-2); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .card p { margin-bottom: .6em; }
+    .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .95rem; }
+    .who { margin-top: 28px; padding: 20px 24px; border-radius: var(--radius); background: var(--mint); color: var(--forest); font-weight: 500; }
+
+    /* Work */
+    .work { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .case { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 32px; display: grid; grid-template-columns: 1fr 260px; gap: 32px; }
+    .case + .case { margin-top: 22px; }
+    .case-tag { display: inline-block; font-size: .75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--mint); color: var(--forest); margin-bottom: 10px; }
+    .case h3 { font-size: 1.4rem; }
+    .case dl { margin: 0; }
+    .case dt { font-weight: 700; color: var(--ink); font-size: .9rem; margin-top: 14px; }
+    .case dd { margin: 4px 0 0; }
+    .result { border-left: 1px solid var(--line); padding-left: 28px; display: flex; flex-direction: column; gap: 18px; justify-content: center; }
+    .result b { display: block; font-size: 1.6rem; color: var(--blue); line-height: 1.1; letter-spacing: -0.02em; }
+    .result span { font-size: .88rem; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .chip { font-size: .8rem; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--text); }
+
+    /* Process */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
+    .step { padding: 24px; border-radius: var(--radius); border: 1px solid var(--line); position: relative; }
+    .step::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--forest); color: #fff; font-weight: 700; margin-bottom: 14px; }
+    .step p { font-size: .95rem; margin: 0; }
+
+    /* Toolkit */
+    .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .tool-group h3 { font-size: 1rem; margin-bottom: 10px; }
+    .tool-group .chips { margin-top: 0; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .creds { list-style: none; padding: 0; margin: 0; }
+    .creds li { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; gap: 12px; }
+    .creds li:first-child { padding-top: 0; }
+    .creds svg { width: 20px; height: 20px; flex: none; stroke: var(--forest-2); fill: none; stroke-width: 2.5; margin-top: 3px; }
+
+    /* Contact */
+    .contact { background: var(--root); color: #D7E9E1; }
+    .contact h2 { color: #fff; }
+    .contact .eyebrow { color: #8FDDB0; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
+    .contact a { color: #fff; }
+    form { background: #fff; border-radius: 18px; padding: 28px; color: var(--text); }
+    .field { margin-bottom: 16px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    label { display: block; font-weight: 600; font-size: .9rem; color: var(--ink); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #cbd5e1;
+      font: inherit; color: var(--ink); background: #fff;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--leaf); outline-offset: 1px; border-color: var(--leaf); }
+    textarea { min-height: 120px; resize: vertical; }
+    .hp { position: absolute; left: -9999px; }
+    .form-status { margin-top: 14px; font-size: .95rem; min-height: 1.4em; }
+    .form-status.ok { color: var(--forest-2); font-weight: 600; }
+    .form-status.err { color: #b91c1c; font-weight: 600; }
+    .contact-points { list-style: none; padding: 0; margin: 24px 0 0; }
+    .contact-points li { margin-bottom: 10px; }
+
+    footer { padding: 28px 0; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a { color: var(--muted); }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .tool-grid { grid-template-columns: repeat(2, 1fr); }
+      .case { grid-template-columns: 1fr; }
+      .result { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 22px; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 24px 36px; }
+    }
+    @media (max-width: 760px) {
+      section { padding: 60px 0; }
+      .hero { padding: 48px 0 52px; }
+      .menu-btn { display: inline-block; }
+      .brand { gap: 8px; }
+      .brand svg { width: 30px; height: 30px; }
+      .brand .wm { font-size: .92rem; }
+      .nav-links {
+        display: none; position: absolute; top: 64px; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        background: #fff; border-bottom: 1px solid var(--line); padding: 8px 20px 16px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .nav-links .btn { margin-top: 12px; border-bottom: 2px solid var(--forest); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .cards, .steps, .tool-grid, .field-row { grid-template-columns: 1fr; }
+      .case { padding: 24px; }
+      form { padding: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Akshay’s Digital Forest, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><g stroke-width="4" stroke-linecap="round"><path d="M14 57V42" stroke="#1F7A4D"/><path d="M32 57V30" stroke="#16857F"/><path d="M50 57V18" stroke="#0B6FB8"/><path d="M6 57h52" stroke="#0E2A23"/></g><circle cx="14" cy="37" r="8" fill="#1F7A4D"/><circle cx="32" cy="23" r="9.5" fill="#16857F"/><circle cx="50" cy="11" r="9" fill="#0B6FB8"/></svg>
+      <span class="wm"><b>Akshay’s</b> Digital Forest</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">How I work</a>
+      <a href="#about">About</a>
+      <a class="btn btn-primary" href="#contact">Let's talk</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Data engineering for growing businesses</span>
+        <h1>Your business numbers, <span>ready every morning.</span></h1>
+        <p class="lead">I'm Akshay Jingar, a senior data engineer with 10+ years in data and consumer analytics. I connect the tools your business already uses, clean the data automatically, and deliver dashboards you can trust, on cloud services that cost little to run.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#contact">Book a free 30-minute call</a>
+          <a class="btn btn-ghost" href="#work">See my work</a>
+        </div>
+        <p class="hero-note">Based in Vadodara, India. Working with clients anywhere, remotely.</p>
+      </div>
+
+      <div class="flow" aria-label="How your data flows">
+        <div class="flow-title">What I build for you</div>
+        <div class="flow-step"><div class="flow-dot d1">SRC</div><div><b>Your sources</b><span>POS, CRM, spreadsheets, APIs, exports</span></div></div>
+        <div class="flow-arrow" aria-hidden="true">&#8595;</div>
+        <div class="flow-step"><div class="flow-dot d2">RAW</div><div><b>Bronze: raw copy</b><span>Every record kept, nothing lost</span></div></div>
+        <div class="flow-arrow" aria-hidden="true">&#8595;</div>
+        <div class="flow-step"><div class="flow-dot d3">CLN</div><div><b>Silver: cleaned and checked</b><span>Bad rows set aside, not silently dropped</span></div></div>
+        <div class="flow-arrow" aria-hidden="true">&#8595;</div>
+        <div class="flow-step"><div class="flow-dot d4">KPI</div><div><b>Gold: your KPIs</b><span>Dashboards and reports, refreshed daily</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats" aria-label="Highlights">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat"><b>10+ years</b><span>in data engineering and analytics</span></div>
+        <div class="stat"><b>6 wks &#8594; 2</b><span>project delivery time on an analytics platform I built</span></div>
+        <div class="stat"><b>80%</b><span>less time on manual reporting after automation</span></div>
+        <div class="stat"><b>Certified</b><span>Databricks Data Engineer Associate</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Services</span>
+        <h2>What I can do for your business</h2>
+        <p class="lead">You shouldn't need a data team to know how your business is doing. I build the plumbing once, and it keeps running.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></div>
+          <h3>Automated data pipelines</h3>
+          <p>Pull data from your apps and files every day, without anyone exporting spreadsheets.</p>
+          <ul><li>Daily ETL/ELT from APIs, databases and files</li><li>Checks, retries and alerts when something fails</li><li>Built on Google Cloud, Databricks or plain Python</li></ul>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3>Dashboards and KPI reporting</h3>
+          <p>One place to see sales, costs and trends, with numbers that match your books.</p>
+          <ul><li>Power BI and Streamlit dashboards</li><li>KPI definitions agreed with you up front</li><li>Monthly reconciliation built in</li></ul>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5 6.8 15M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <h3>Reporting automation</h3>
+          <p>Turn the weekly copy-paste report into a script that runs on its own.</p>
+          <ul><li>Automated Excel, PowerPoint and Power BI outputs</li><li>Scheduled email and subscription reports</li><li>Fewer manual hours every week</li></ul>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg></div>
+          <h3>Data platform setup and clean-up</h3>
+          <p>A tidy, low-cost foundation that can grow with you, or a fix for the one you have.</p>
+          <ul><li>Bronze, silver and gold (medallion) data layers</li><li>BigQuery, ClickHouse, DuckDB or Databricks</li><li>CI/CD so changes ship safely</li></ul>
+        </article>
+      </div>
+
+      <p class="who">A good fit if you run a restaurant, retail store, D2C brand or growing team, and your numbers live in five different tools.</p>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="work">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Selected work</span>
+        <h2>Projects I've built</h2>
+        <p class="lead">One of my own builds and two from my enterprise work, described without client details.</p>
+      </div>
+
+      <article class="case">
+        <div>
+          <span class="case-tag">My own build</span>
+          <h3>Daily sales pipeline for a restaurant business</h3>
+          <dl>
+            <dt>The problem</dt>
+            <dd>Sales data sat inside a restaurant point-of-sale platform, and getting it into reports meant manual exports.</dd>
+            <dt>What I built</dt>
+            <dd>A daily pipeline on Google Cloud that extracts sales in two stages with checkpoints in Cloud Storage, so a failed run picks up where it stopped. Data lands in bronze, silver and gold layers, with a quarantine for bad records. Silver data is queryable in BigQuery and ClickHouse, and Power BI shows the KPIs. Deployments go through Cloud Build, Docker and Artifact Registry.</dd>
+          </dl>
+          <div class="chips"><span class="chip">Google Cloud</span><span class="chip">Cloud Run</span><span class="chip">Cloud Storage</span><span class="chip">BigQuery</span><span class="chip">ClickHouse</span><span class="chip">Docker</span><span class="chip">Cloud Build CI/CD</span><span class="chip">Power BI</span></div>
+        </div>
+        <div class="result">
+          <div><b>8 a.m.</b><span>fresh KPIs every day</span></div>
+          <div><b>Day 9</b><span>monthly reconciliation delivered on schedule</span></div>
+          <div><b>Daily</b><span>automated runs that resume from checkpoints</span></div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <span class="case-tag">Enterprise work</span>
+          <h3>Analytics delivery studio for a global market-research firm</h3>
+          <dl>
+            <dt>The problem</dt>
+            <dd>Each client project moved through extraction, modelling, approval, BI and delivery in separate tools and hand-offs, and took about six weeks.</dd>
+            <dt>What I built</dt>
+            <dd>One Streamlit application that runs the whole workflow end to end, with Python, Polars, DuckDB and Trino underneath, plus automated Power BI dashboards and scheduled KPI reports.</dd>
+          </dl>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Polars</span><span class="chip">DuckDB</span><span class="chip">Trino</span><span class="chip">Streamlit</span><span class="chip">Power BI</span></div>
+        </div>
+        <div class="result">
+          <div><b>6 wks &#8594; 2</b><span>project delivery time</span></div>
+          <div><b>50 to 60%</b><span>less manual effort</span></div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <span class="case-tag">Enterprise work</span>
+          <h3>Legacy analytics moved to automated Python and Databricks</h3>
+          <dl>
+            <dt>The problem</dt>
+            <dd>Core analytics ran on legacy SAS and had to move to a modern, automated stack without breaking anything clients relied on.</dd>
+            <dt>What I built</dt>
+            <dd>A Python replacement with standardised Parquet storage and Hive partitioning, then parameterised Databricks batch pipelines with reusable automation. I also fixed schema and timestamp mismatches so loads into BigQuery ran reliably.</dd>
+          </dl>
+          <div class="chips"><span class="chip">Python</span><span class="chip">PySpark</span><span class="chip">Databricks</span><span class="chip">Parquet</span><span class="chip">BigQuery</span></div>
+        </div>
+        <div class="result">
+          <div><b>0</b><span>data-continuity issues at cutover</span></div>
+          <div><b>28%</b><span>less manual processing time</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How I work</span>
+        <h2>Simple steps, no surprises</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Free call</h3><p>30 minutes to understand your business, your tools and the numbers you care about.</p></div>
+        <div class="step"><h3>Plan and quote</h3><p>A short written plan with what I'll build, the running cost, and a fixed price.</p></div>
+        <div class="step"><h3>Build in small steps</h3><p>You see working results every week, not a big reveal at the end.</p></div>
+        <div class="step"><h3>Handover and support</h3><p>Clear documentation, a walkthrough, and help when you need changes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toolkit -->
+  <section class="work" aria-labelledby="toolkit-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Toolkit</span>
+        <h2 id="toolkit-title">Tools I use every day</h2>
+      </div>
+      <div class="tool-grid">
+        <div class="tool-group"><h3>Cloud and platforms</h3><div class="chips"><span class="chip">Google Cloud</span><span class="chip">BigQuery</span><span class="chip">Cloud Storage</span><span class="chip">Cloud Run</span><span class="chip">Databricks</span><span class="chip">Azure Blob Storage</span></div></div>
+        <div class="tool-group"><h3>Data engineering</h3><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PySpark</span><span class="chip">Polars</span><span class="chip">pandas</span><span class="chip">DuckDB</span><span class="chip">Trino</span><span class="chip">ClickHouse</span><span class="chip">Parquet</span></div></div>
+        <div class="tool-group"><h3>Delivery and BI</h3><div class="chips"><span class="chip">Docker</span><span class="chip">Cloud Build</span><span class="chip">GitHub Actions</span><span class="chip">Artifact Registry</span><span class="chip">Power BI</span><span class="chip">Streamlit</span><span class="chip">Plotly Dash</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <span class="eyebrow">About</span>
+        <h2>Hi, I'm Akshay</h2>
+        <p>I started in consumer analytics, helping global brands understand how people shop. Over 10 years I moved from analysis into engineering, because the hardest part was never the chart. It was getting clean, reliable data to the chart on time.</p>
+        <p>Today I'm a senior data engineer building pipelines on Databricks and Google Cloud. Through Akshay’s Digital Forest I bring the same approach to smaller businesses: automate the boring parts, keep running costs low, and make the numbers easy to trust.</p>
+        <p><a href="https://www.linkedin.com/in/akshay-jingar" target="_blank" rel="noopener">View my LinkedIn profile</a></p>
+      </div>
+      <ul class="creds">
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><div><b>Databricks Certified Data Engineer Associate</b><br><span>Databricks, 2026</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><div><b>Microsoft Certified: Azure Fundamentals (AZ-900)</b><br><span>Microsoft, 2021</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><div><b>10+ years in data</b><br><span>Senior data engineer, earlier consumer analytics</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><div><b>Bachelor of Business Administration</b><br><span>Maharaja Sayajirao University of Baroda</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2>Tell me about your data</h2>
+        <p>Share what you're trying to track and where your data lives today. I'll reply by email to set up a free 30-minute call.</p>
+        <ul class="contact-points">
+          <li>&#10003; No obligation, no sales pitch</li>
+          <li>&#10003; Fixed-price quotes</li>
+          <li>&#10003; Low monthly running costs</li>
+        </ul>
+      </div>
+
+      <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <!-- Replace with your Web3Forms access key (see README.md) -->
+        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+        <input type="hidden" name="subject" value="New enquiry from akshaysdigitalforest.in">
+        <input type="hidden" name="from_name" value="Akshay’s Digital Forest website">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="field-row">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="company">Business name</label><input id="company" name="company" type="text" autocomplete="organization"></div>
+          <div class="field">
+            <label for="need">What do you need?</label>
+            <select id="need" name="need">
+              <option>Data pipeline</option>
+              <option>Dashboard or KPI reporting</option>
+              <option>Reporting automation</option>
+              <option>Data platform setup or fix</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="message">Tell me a bit more</label><textarea id="message" name="message" required placeholder="Which tools do you use today, and what would you like to see every morning?"></textarea></div>
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> Akshay’s Digital Forest &middot; Akshay Jingar &middot; Vadodara, India</span>
+    <span><a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  (function () {
+    var btn = document.querySelector('.menu-btn');
+    var links = document.getElementById('nav-links');
+    btn.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Close' : 'Menu';
+    });
+    links.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        links.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = 'Menu';
+      }
+    });
+  })();
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Contact form: sends to Web3Forms, which emails you the message
+  (function () {
+    var form = document.getElementById('contact-form');
+    var status = document.getElementById('form-status');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      status.className = 'form-status';
+      if (!form.checkValidity()) {
+        status.textContent = 'Please add your name, a valid email and a short message.';
+        status.className = 'form-status err';
+        return;
+      }
+      var key = form.querySelector('[name="access_key"]').value;
+      if (!key || key.indexOf('YOUR_') === 0) {
+        status.textContent = 'The contact form is not connected yet. Please check back soon.';
+        status.className = 'form-status err';
+        return;
+      }
+      var data = Object.fromEntries(new FormData(form));
+      status.textContent = 'Sending...';
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (res.success) {
+          form.reset();
+          status.textContent = 'Thanks! Your message is on its way. I\'ll reply by email.';
+          status.className = 'form-status ok';
+        } else {
+          throw new Error(res.message || 'Error');
+        }
+      }).catch(function () {
+        status.textContent = 'Sorry, that did not go through. Please try again in a minute.';
+        status.className = 'form-status err';
+      });
+    });
+  })();
+</script>
+</body>
+</html>
